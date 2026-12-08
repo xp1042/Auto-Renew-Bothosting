@@ -478,20 +478,20 @@ def main():
                     try:
                         sb.cdp.click_captcha()
 
-# 最多等待 20 秒，期间检查验证结果
-turnstile_passed = False
-deadline = time.monotonic() + 20
+                        # 最多等待 20 秒，期间检查验证结果
+                        turnstile_passed = False
+                        deadline = time.monotonic() + 20
 
-while time.monotonic() < deadline:
-    if turnstile_token(sb):
-        turnstile_passed = True
-        print("✅ 已读取到 Turnstile 验证令牌")
-        break
+                        while time.monotonic() < deadline:
+                            if turnstile_token(sb):
+                                turnstile_passed = True
+                                print("✅ 已读取到 Turnstile 验证令牌")
+                                break
 
-    sb.sleep(1)
+                            sb.sleep(1)
 
-if not turnstile_passed:
-    print("⚠️ 等待超时，仍未读取到 Turnstile 验证令牌")
+                        if not turnstile_passed:
+                            print("⚠️ 等待超时，仍未读取到 Turnstile 验证令牌")
                     except Exception as e:
                         print(f"⚠️ 兜底点击失败: {e}")
                     # sb.save_screenshot("turnstile_failed.png")
